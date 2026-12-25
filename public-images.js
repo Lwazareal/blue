@@ -30,6 +30,8 @@ window.__PORTFOLIO_IMAGES__ = [
   { type: "image", src: "Garissa Enterprices mockup1.png", alt: "mtotoo 3" },
   { type: "image", src: "Lwaza Creatives Logo.png", alt: "kuku 3" },
   { type: "image", src: "koli logo 2.png", alt: "bata 3" },
+  { type: "image", src: "koli logo 2.png", alt: "bata 3" },
+  { type: "image", src: "koli logo 2.png", alt: "bata 3" },
 
 ];
 
