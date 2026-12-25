@@ -4,7 +4,6 @@ window.__PORTFOLIO_IMAGES__ = [
   { type: "image", src: "Digital advertising.png", alt: "Author image" },
   { type: "image", src: "digital marketig poster.png", alt: "sample 2" },
   { type: "image", src: "Photography Videography.png", alt: "Author image" },
-  { type: "image", src: "Artboard 5.png", alt: "Author image" },
   { type: "image", src: "creative minds (1).jpeg", alt: "Author image" },
   { type: "image", src: "FEASSA - Copy.png", alt: " " },
   { type: "image", src: "Samosa World.png", alt: "sasasa 3" },
