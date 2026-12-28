@@ -25,6 +25,10 @@
 </head>
 
 <body>
+    <div class="page-loader" id="page-loader" role="status" aria-label="Loading portfolio">
+        <span class="loader-name">LWAZA</span>
+        <span class="loader-track" aria-hidden="true"><span></span></span>
+    </div>
     <div id="app">
         <header class="hero">
             <div class="hero-content">
@@ -49,8 +53,20 @@
         </header>
 
         <main>
-            <h2 class="visually-hidden">Portfolio Projects</h2>
-            <image-grid :images="images"></image-grid>
+            <nav class="portfolio-nav" aria-label="Portfolio categories">
+                <a href="#logos">Logos</a>
+                <a href="#thumbnails">Thumbnails</a>
+                <a href="#posters">Posters</a>
+                <a href="motion-graphics.html">Motion Graphics</a>
+            </nav>
+            <section class="portfolio-section" v-for="section in portfolioSections" :id="section.id"
+                :key="section.id">
+                <div class="section-heading">
+                    <span class="section-index" v-text="section.index"></span>
+                    <h2 v-text="section.title"></h2>
+                </div>
+                <image-grid :images="section.items"></image-grid>
+            </section>
         </main>
 
         <footer>
@@ -79,6 +95,16 @@
     <script src="https://cdn.jsdelivr.net/npm/vue@2.6.14/dist/vue.js"></script>
     <script src="public-config.js"></script>
     <script src="public-images.js"></script>
+    <script src="thumbnails.js"></script>
     <script src="public.js"></script>
+    <script>
+        window.setTimeout(function () {
+            var loader = document.getElementById('page-loader');
+            if (loader) {
+                loader.classList.add('is-hidden');
+                loader.setAttribute('aria-hidden', 'true');
+            }
+        }, 1200);
+    </script>
 </body>
 </html>

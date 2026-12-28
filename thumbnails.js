@@ -1,4 +1,5 @@
 window.__PORTFOLIO_THUMBNAILS__ = [
+  { thumbSrc: 'Rock thumbnail.png' },
   { thumbSrc: 'uhuru in trouble.jpg' },
   { thumbSrc: 'AFRICA IS WATCHING” LEADERS IN TOWN.jpg'},
   { thumbSrc: 'cherargei defends ruto.jpg' },
