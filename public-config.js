@@ -1,32 +1,32 @@
 
 // Static config used for pure-static hosting (no /api calls)
 window.__PORTFOLIO_CONFIG__ = {
-  siteTitle: "LWAZA",
+  siteTitle: "LWAZA — Independent Design Studio",
   siteDescription:
-    "Explore the portfolio of Leroy Ibrahim, an experienced UI/UX designer specializing in creating compelling visual narratives and user-centered design solutions.",
+    "Independent design by Leroy Ibrahim. Brand identities, campaigns, and digital experiences made to move businesses forward.",
   siteUrl: "https://www.lwaza.com",
   authorName: "Leroy Ibrahim",
   authorEmail: "leroymalwaza613@gmail.com",
-  authorJobTitle: "UI/UX Designer",
+  authorJobTitle: "Independent Designer & Creative Partner",
   authorImage: "linked dp.png",
   socialLinks: {
     linkedin: "https://www.linkedin.com/in/leroymalwazae",
     behance: "https://www.behance.net/johndoe",
     instagram: "https://www.instagram.com/lwaza_"
   },
-  heroTexts: ["Graphic Designer", "UI/UX Designer", "Visual Artist" ,"Creative Director" , "Brand Strategist" , "Freelance Designer" , "Design Consultant" , "Illustrator" , "Motion Designer" , "Product Designer"],
+  heroTexts: ["Brand identity", "Art direction", "Campaign design", "Digital experiences"],
   heroBio:
-    "I'm a passionate designer with over 5 years of experience in creating user-centered digital experiences. My goal is to blend creativity with functionality to deliver impactful designs.",
+    "I partner with ambitious people to build clear, confident visual identities and campaigns that connect with the people who matter.",
   ctaButton: {
-    text: "Cirriculum Vitae",
-    link: "https://graphicdesignconfigbuilder.vercel.app/"
+    text: "Start a project",
+    link: "mailto:leroymalwaza613@gmail.com?subject=Let%E2%80%99s%20work%20together"
   },
   colorScheme: {
-    background: "#121212",
-    surface: "#1E1E1E",
-    primary: "#3B82F6",
-    text: "#FFFFFF",
-    textSecondary: "rgba(255, 255, 255, 0.7)"
+    background: "#f5f2ec",
+    surface: "#e9e4da",
+    primary: "#bf7546",
+    text: "#211f1b",
+    textSecondary: "#706d66"
   }
 };
 
