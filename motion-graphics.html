@@ -8,22 +8,14 @@
     <meta name="description" content="Motion graphics and video work by Leroy Ibrahim.">
     <meta name="author" content="Leroy Ibrahim">
     <link rel="stylesheet" href="style.css">
-    <link rel="preconnect" href="https://fonts.googleapis.com">
-    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-    <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Playfair+Display:wght@500;600;700&display=swap" rel="stylesheet">
+    <link href="https://fonts.googleapis.com/css2?family=Roboto:wght@400;700&display=swap" rel="stylesheet">
 </head>
 
 <body>
-    <iframe class="page-loader" id="page-loader" src="loading.html" title="Loading LWAZA portfolio"></iframe>
-    <div class="site-header">
-        <a class="brand-mark" href="index.html" aria-label="LWAZA home">LWAZA<span>®</span></a>
-        <span class="header-note">Independent design studio</span>
-        <a class="header-contact" href="mailto:leroymalwaza613@gmail.com">Let’s talk <span aria-hidden="true">↗</span></a>
-    </div>
-    <header class="subpage-hero">
-        <div class="hero-content">
-        <p class="eyebrow">Selected work / 04</p>
-        <h1>Motion graphics<span class="accent-mark">.</span></h1>
+    <header class="motion-header">
+        <a class="back-link" href="index.html">Back to portfolio</a>
+        <span class="section-index">04 / MOTION</span>
+        <h1>Motion Graphics</h1>
         <p class="bio">Selected motion design and video projects.</p>
         <nav class="portfolio-nav" aria-label="Portfolio categories">
             <a href="index.html#logos">Logos</a>
@@ -31,7 +23,6 @@
             <a href="index.html#posters">Posters</a>
             <a href="motion-graphics.html" aria-current="page">Motion Graphics</a>
         </nav>
-        </div>
     </header>
 
     <main class="motion-gallery">
@@ -40,28 +31,28 @@
                 <video src="Happy Spaces Final.mp4" controls playsinline preload="metadata"
                     aria-label="Happy Spaces motion graphic"></video>
             </div>
+            <h2 class="work-title">Happy Spaces</h2>
         </article>
         <article class="motion-card">
             <div class="image-container video-container">
                 <video src="band.mp4" controls playsinline preload="metadata" aria-label="Band motion graphic"></video>
             </div>
+            <h2 class="work-title">Band</h2>
         </article>
     </main>
 
     <footer>
         <div class="footer-content">
             <div class="footer-section">
-                <p class="eyebrow">Have something good in mind?</p>
-                <h2>Let’s make it <em>matter.</em></h2>
+                <h3>Get in Touch</h3>
                 <a href="mailto:leroymalwaza613@gmail.com">leroymalwaza613@gmail.com</a>
             </div>
-            <p class="copyright">© <span id="current-year"></span> Leroy Ibrahim<span>Made with intention in Nairobi.</span></p>
+            <p class="copyright">© <span id="current-year"></span> Leroy Ibrahim. All rights reserved.</p>
         </div>
     </footer>
     <script>
         document.getElementById('current-year').textContent = new Date().getFullYear();
     </script>
-    <script src="loader.js"></script>
 </body>
 
 </html>
