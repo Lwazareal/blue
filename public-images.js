@@ -31,7 +31,10 @@ window.__PORTFOLIO_IMAGES__ = [
   { type: "image", src: "Lwaza Creatives Logo.png", alt: "kuku 3" },
   { type: "image", src: "koli logo 2.png", alt: "bata 3" },
   { type: "image", src: "Artboard 2.png", alt: "art" },
-   { type: "image", src: "Artboard 3.png", alt: "art" },
+  { type: "image", src: "Artboard 3.png", alt: "art" },
+  { type: "image", src: "clean shave posts-01.png", alt: "art" },
+ { type: "image", src: "clean shave posts-02.png", alt: "art" },
+ { type: "image", src: "clean shave posts-03.png", alt: "art" },
 
 
 ];
