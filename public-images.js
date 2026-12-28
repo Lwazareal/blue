@@ -35,6 +35,8 @@ window.__PORTFOLIO_IMAGES__ = [
   { type: "image", src: "clean shave posts-01.png", alt: "art" },
  { type: "image", src: "clean shave posts-02.png", alt: "art" },
  { type: "image", src: "clean shave posts-03.png", alt: "art" },
+{ type: "image", src: "SAFIKA WEAR-01.png", alt: "art" },
+{ type: "image", src: "social rebrand.png ", alt: "art" },
 
 
 ];
