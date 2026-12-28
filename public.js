@@ -32,6 +32,7 @@
               preload="metadata"
             ></video>
           </div>
+          <h3 class="work-title" v-if="item.title" v-text="item.title"></h3>
         </article>
       </div>
     `

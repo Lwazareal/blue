@@ -1,218 +1,316 @@
-<!DOCTYPE html>
-<html lang="en">
-<head>
-  <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1">
-  <meta name="theme-color" content="#f5f2ec">
-  <title>LWAZA — Loading</title>
-  <style>
-    :root {
-      color-scheme: light;
-      --paper: #f5f2ec;
-      --ink: #211f1b;
-      --muted: #706d66;
-      --accent: #bf7546;
-    }
+<!-- LWAZA Loading Screen -->
+<style>
+  #lwaza-loader {
+    position: fixed;
+    inset: 0;
+    z-index: 9999;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: space-between;
+    background: #ffffff;
+    padding: 32px 24px;
+    font-family: system-ui, -apple-system, sans-serif;
+    transition: opacity 640ms cubic-bezier(0.16, 1, 0.3, 1),
+                transform 640ms cubic-bezier(0.16, 1, 0.3, 1);
+  }
+  #lwaza-loader.is-exiting {
+    opacity: 0;
+    transform: translateY(-24px) scale(1.03);
+    pointer-events: none;
+  }
+  .lwaza-top {
+    width: 100%;
+    max-width: 1024px;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+  }
+  .lwaza-brand {
+    font-size: 12px;
+    font-weight: 600;
+    letter-spacing: 0.04em;
+    color: #737373;
+  }
+  .lwaza-skip {
+    background: transparent;
+    border: none;
+    padding: 6px 12px;
+    font-size: 12px;
+    font-weight: 500;
+    color: #737373;
+    border-radius: 6px;
+    cursor: pointer;
+  }
+  .lwaza-skip:hover { color: #141316; }
+  .lwaza-center {
+    width: 100%;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    margin: auto 0;
+  }
+  .lwaza-stage {
+    position: relative;
+    width: 100%;
+    max-width: 480px;
+    aspect-ratio: 984 / 858;
+    user-select: none;
+    will-change: transform, opacity;
+  }
+  .lwaza-head-clip {
+    position: absolute;
+    left: 0;
+    top: 0;
+    width: 100%;
+    height: 49%;
+    overflow: hidden;
+    z-index: 8;
+    pointer-events: none;
+  }
+  .lwaza-head-wrap {
+    position: absolute;
+    left: 54.065%;
+    top: 3.53%;
+    width: 42.683%;
+    height: 94.18%;
+    transform-origin: 50% 90%;
+    will-change: transform;
+  }
+  .lwaza-wordmark {
+    position: absolute;
+    left: 0;
+    top: 36.13%;
+    width: 100%;
+    height: 63.87%;
+    z-index: 20;
+    pointer-events: none;
+  }
+  .lwaza-stage img {
+    position: absolute;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    object-fit: contain;
+    pointer-events: none;
+  }
+  .lwaza-head-img {
+    opacity: 0;
+    transition: opacity 38ms linear;
+  }
+  .lwaza-letter {
+    opacity: 0;
+    transform-origin: 50% 65%;
+    will-change: clip-path, transform, opacity;
+  }
+  .lwaza-progress {
+    width: 100%;
+    max-width: 340px;
+    margin-top: 28px;
+  }
+  .lwaza-bars {
+    display: grid;
+    grid-template-columns: repeat(5, 1fr);
+    gap: 4px;
+    height: 4px;
+  }
+  .lwaza-bar-track {
+    background: #e5e5e5;
+    border-radius: 999px;
+    overflow: hidden;
+  }
+  .lwaza-bar-fill {
+    height: 100%;
+    width: 100%;
+    transform: scaleX(0);
+    transform-origin: left;
+    will-change: transform;
+  }
+  .lwaza-meta {
+    margin-top: 12px;
+    display: flex;
+    justify-content: space-between;
+    font-size: 12px;
+    color: #737373;
+  }
+  #lwaza-pct {
+    font-family: ui-monospace, SFMono-Regular, monospace;
+    font-variant-numeric: tabular-nums;
+    font-weight: 500;
+    color: #141316;
+  }
+</style>
 
-    * { box-sizing: border-box; }
+<div id="lwaza-loader" role="status" aria-live="polite">
+  <div class="lwaza-top">
+    <span class="lwaza-brand">LWAZA</span>
+    <button type="button" class="lwaza-skip" id="lwaza-skip">OYA MZEE</button>
+  </div>
 
-    body {
-      display: grid;
-      min-width: 280px;
-      min-height: 100vh;
-      margin: 0;
-      padding: clamp(1.25rem, 5vw, 3.5rem);
-      background: var(--paper);
-      color: var(--ink);
-      font-family: "DM Sans", "Helvetica Neue", sans-serif;
-      -webkit-font-smoothing: antialiased;
-    }
+  <div class="lwaza-center">
+    <div class="lwaza-stage" id="lwaza-stage">
+      <div class="lwaza-head-clip">
+        <div class="lwaza-head-wrap" id="lwaza-head">
+          <img class="lwaza-head-img" data-pose="open" src="c:\Users\hp\AppData\Local\Temp\Rar$DRa4952.48969.rartemp\assets\lwaza\head-neutral.webp" alt="">
+          <img class="lwaza-head-img" data-pose="half" src="c:\Users\hp\AppData\Local\Temp\Rar$DRa4952.43764.rartemp\assets\lwaza\head-half.webp" alt="">
+          <img class="lwaza-head-img" data-pose="closed" src="c:\Users\hp\AppData\Local\Temp\Rar$DRa4952.2733.rartemp\assets\lwaza\head-closed.webp" alt="">
+          <img class="lwaza-head-img" data-pose="smile" src="c:\Users\hp\AppData\Local\Temp\Rar$DRa4952.34771.rartemp\assets\lwaza\head-smile.webp" alt="">
+          <img class="lwaza-head-img" data-pose="smile-closed" src="c:\Users\hp\AppData\Local\Temp\Rar$DRa4952.32881.rartemp\assets\lwaza\head-smile-closed.webp" alt="">
+        </div>
+      </div>
 
-    .loader {
-      display: flex;
-      width: min(100%, 1120px);
-      flex-direction: column;
-      justify-content: space-between;
-      margin: 0 auto;
-    }
-
-    .topline,
-    .bottomline {
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      gap: 1rem;
-    }
-
-    .brand {
-      font-size: 0.78rem;
-      font-weight: 700;
-      letter-spacing: 0.16em;
-    }
-
-    .brand span { color: var(--accent); }
-
-    .skip {
-      padding: 0.6rem 0;
-      border: 0;
-      background: transparent;
-      color: var(--muted);
-      cursor: pointer;
-      font: inherit;
-      font-size: 0.74rem;
-      letter-spacing: 0.08em;
-      text-transform: uppercase;
-    }
-
-    .skip:hover { color: var(--ink); }
-
-    .center {
-      width: 100%;
-      max-width: 700px;
-      margin: 14vh auto;
-    }
-
-    .overline {
-      margin: 0 0 1.25rem;
-      color: var(--muted);
-      font-size: 0.7rem;
-      font-weight: 600;
-      letter-spacing: 0.17em;
-      text-transform: uppercase;
-    }
-
-    h1 {
-      margin: 0;
-      font-family: "Playfair Display", Georgia, serif;
-      font-size: clamp(4rem, 13vw, 9.5rem);
-      font-weight: 500;
-      letter-spacing: -0.07em;
-      line-height: 0.95;
-    }
-
-    h1 span { color: var(--accent); }
-
-    .tagline {
-      margin: 1.5rem 0 3rem;
-      color: var(--muted);
-      font-size: clamp(0.9rem, 2vw, 1.05rem);
-      line-height: 1.7;
-    }
-
-    .track {
-      width: 100%;
-      height: 1px;
-      overflow: hidden;
-      background: rgba(33, 31, 27, 0.16);
-    }
-
-    .fill {
-      width: 100%;
-      height: 100%;
-      background: var(--accent);
-      transform: scaleX(0.06);
-      transform-origin: left center;
-      transition: transform 110ms linear;
-    }
-
-    .bottomline {
-      margin-top: 0.8rem;
-      color: var(--muted);
-      font-size: 0.67rem;
-      letter-spacing: 0.12em;
-      text-transform: uppercase;
-    }
-
-    #percent {
-      color: var(--ink);
-      font-variant-numeric: tabular-nums;
-    }
-
-    @media (prefers-reduced-motion: reduce) {
-      *, *::before, *::after { transition-duration: 0.01ms !important; }
-    }
-  </style>
-</head>
-<body>
-  <main class="loader">
-    <div class="topline">
-      <span class="brand">LWAZA<span>®</span></span>
-      <button class="skip" id="skip" type="button">Skip intro</button>
+      <div class="lwaza-wordmark">
+        <img src="c:\Users\hp\AppData\Local\Temp\Rar$DRa4952.10792.rartemp\assets\lwaza\wordmark-gray.webp" alt="LWAZA logo">
+        <img class="lwaza-letter" data-letter="L" src="c:\Users\hp\AppData\Local\Temp\Rar$DRa4952.14326.rartemp\assets\lwaza\letter-L.webp" alt="">
+        <img class="lwaza-letter" data-letter="W" src="c:\Users\hp\AppData\Local\Temp\Rar$DRa4952.17818.rartemp\assets\lwaza\letter-W.webp" alt="">
+        <img class="lwaza-letter" data-letter="A1" src="c:\Users\hp\AppData\Local\Temp\Rar$DRa4952.19727.rartemp\assets\lwaza\letter-A1.webp" alt="">
+        <img class="lwaza-letter" data-letter="Z" src="c:\Users\hp\AppData\Local\Temp\Rar$DRa4952.25102.rartemp\assets\lwaza\letter-Z.webp" alt="">
+        <img class="lwaza-letter" data-letter="A2" src="c:\Users\hp\AppData\Local\Temp\Rar$DRa4952.22107.rartemp\assets\lwaza\letter-A2.webp" alt="">
+      </div>
     </div>
-    <section class="center" aria-label="Loading portfolio">
-      <p class="overline">Independent design studio / Nairobi</p>
-      <h1>Good ideas<br>leave a <span>mark.</span></h1>
-      <p class="tagline">Preparing a little inspiration.</p>
-      <div class="track" role="progressbar" aria-label="Portfolio loading" aria-valuemin="0" aria-valuemax="100" aria-valuenow="0">
-        <div class="fill" id="fill"></div>
-      </div>
-      <div class="bottomline">
-        <span id="status" role="status" aria-live="polite">Opening the studio</span>
-        <span id="percent">00%</span>
-      </div>
-    </section>
-    <div class="bottomline"><span>LWAZA — Selected work</span><span>© <span id="year"></span></span></div>
-  </main>
-  <script>
-    (function () {
-      var fill = document.getElementById('fill');
-      var status = document.getElementById('status');
-      var percent = document.getElementById('percent');
-      var progressbar = document.querySelector('[role="progressbar"]');
-      var skip = document.getElementById('skip');
-      var startedAt = performance.now();
-      var ready = window.parent === window;
-      var complete = false;
-      var duration = window.matchMedia('(prefers-reduced-motion: reduce)').matches ? 450 : 1900;
 
-      document.getElementById('year').textContent = new Date().getFullYear();
+    <div class="lwaza-progress">
+      <div class="lwaza-bars">
+        <div class="lwaza-bar-track"><div class="lwaza-bar-fill" data-bar="L" style="background:#8DC95F"></div></div>
+        <div class="lwaza-bar-track"><div class="lwaza-bar-fill" data-bar="W" style="background:#F08349"></div></div>
+        <div class="lwaza-bar-track"><div class="lwaza-bar-fill" data-bar="A1" style="background:#7C3A92"></div></div>
+        <div class="lwaza-bar-track"><div class="lwaza-bar-fill" data-bar="Z" style="background:#4E4A97"></div></div>
+        <div class="lwaza-bar-track"><div class="lwaza-bar-fill" data-bar="A2" style="background:#BE3341"></div></div>
+      </div>
+      <div class="lwaza-meta">
+        <span id="lwaza-status">Loading studio</span>
+        <span id="lwaza-pct">00%</span>
+      </div>
+    </div>
+  </div>
 
-      function finish() {
-        if (complete) return;
-        complete = true;
-        fill.style.transform = 'scaleX(1)';
-        percent.textContent = '100%';
-        progressbar.setAttribute('aria-valuenow', '100');
-        status.textContent = 'Welcome';
-        if (window.parent !== window) {
-          window.parent.postMessage({ type: 'portfolio:loader-complete' }, window.location.origin);
-        }
+  <div style="height:24px" aria-hidden="true"></div>
+</div>
+
+<script>
+  (function () {
+    const DURATION_MS = 4200; // Change to make intro faster or slower
+    const ONLY_ONCE_PER_SESSION = false; // Set true to show once per browser tab
+
+    const loader = document.getElementById('lwaza-loader');
+    if (ONLY_ONCE_PER_SESSION && sessionStorage.getItem('lwaza-intro-seen')) {
+      loader.remove();
+      return;
+    }
+
+    const stage = document.getElementById('lwaza-stage');
+    const head = document.getElementById('lwaza-head');
+    const statusEl = document.getElementById('lwaza-status');
+    const pctEl = document.getElementById('lwaza-pct');
+    const skipBtn = document.getElementById('lwaza-skip');
+
+    const letters = [
+      { key: 'L',  start: 10, end: 23 },
+      { key: 'W',  start: 23, end: 36 },
+      { key: 'A1', start: 36, end: 49 },
+      { key: 'Z',  start: 49, end: 62 },
+      { key: 'A2', start: 62, end: 74 },
+    ];
+    const letterEls = Object.fromEntries(letters.map(l => [l.key, loader.querySelector(`[data-letter="${l.key}"]`)]));
+    const barEls = Object.fromEntries(letters.map(l => [l.key, loader.querySelector(`[data-bar="${l.key}"]`)]));
+    const poseEls = Object.fromEntries(
+      ['open', 'half', 'closed', 'smile', 'smile-closed'].map(p => [p, loader.querySelector(`[data-pose="${p}"]`)])
+    );
+
+    const clamp = (v, min = 0, max = 1) => Math.min(max, Math.max(min, v));
+    const easeOutCubic = t => 1 - Math.pow(1 - t, 3);
+    const easeInCubic = t => t * t * t;
+    const easeOutBack = t => {
+      const c1 = 0, c3 = c1 + 1;
+      return 1 + c3 * Math.pow(t - 1, 3) + c1 * Math.pow(t - 1, 2);
+    };
+
+    function timeToProgress(elapsed, total) {
+      const t = clamp(elapsed / total);
+      if (t < 0.11) return (t / 0.11) * 10;
+      if (t < 0.58) return 10 + ((t - 0.11) / 0.47) * 64;
+      if (t < 0.92) return 74 + ((t - 0.58) / 0.34) * 22;
+      return 96 + ((t - 0.92) / 0.08) * 4;
+    }
+
+    function render(p) {
+      const introScale = p < 8 ? 0.94 + easeOutCubic(p / 8) * 0.06 : 1;
+      const finalPop = p >= 72 && p <= 79 ? 1 + Math.sin(((p - 72) / 7) * Math.PI) * 0.028 : 1;
+      stage.style.transform = `scale(${introScale * finalPop})`;
+      stage.style.opacity = p < 3 ? clamp(p / 3, 0.35, 1) : 1;
+
+      letters.forEach(l => {
+        const local = clamp((p - l.start) / (l.end - l.start));
+        const wipe = easeOutCubic(local);
+        const pop = local > 0 && local < 1 ? 1 + Math.sin(local * Math.PI) * 0.055 : 1;
+        const el = letterEls[l.key];
+        el.style.opacity = local > 0 ? 1 : 0;
+        el.style.clipPath = `inset(${(1 - wipe) * 100}% 0 0 0)`;
+        el.style.transform = `scale(${pop})`;
+        barEls[l.key].style.transform = `scaleX(${local})`;
+      });
+
+      let lift = 0, pose = 'open', tilt = -3;
+      if (p >= 74 && p < 82.5) {
+        lift = easeOutBack(clamp((p - 74) / 8.5));
+        tilt = -3 + lift * 3;
+      } else if (p >= 96) {
+        const t = clamp((p - 96) / 3.8);
+        lift = 1 - easeInCubic(t);
+        pose = 'smile';
+        tilt = -t * 3.5;
+      } else if (p >= 82.5) {
+        lift = 1;
+        tilt = Math.sin(((p - 82.5) / 13.5) * Math.PI * 2) * 1.4;
+        if (p >= 84.8 && p < 85.4) pose = 'half';
+        else if (p >= 85.4 && p < 86.5) pose = 'closed';
+        else if (p >= 86.5 && p < 87.2) pose = 'half';
+        else if (p >= 88.2 && p < 90.4) pose = 'smile';
+        else if (p >= 90.4 && p < 91.0) pose = 'half';
+        else if (p >= 91.0 && p < 92.2) pose = 'smile-closed';
+        else if (p >= 92.2 && p < 92.8) pose = 'half';
+        else if (p >= 92.8) pose = 'smile';
       }
 
-      function update(now) {
-        if (complete) return;
-        var elapsed = now - startedAt;
-        var progress = Math.min(ready ? elapsed / duration : elapsed / 4200, 0.96);
-        var value = Math.round(progress * 100);
-        fill.style.transform = 'scaleX(' + Math.max(progress, 0.035) + ')';
-        percent.textContent = String(value).padStart(2, '0') + '%';
-        progressbar.setAttribute('aria-valuenow', String(value));
-        if (value >= 68) status.textContent = 'Putting on the finishing touches';
-        if (ready && elapsed >= duration) {
-          finish();
-          return;
-        }
-        if (elapsed >= 6500) {
-          finish();
-          return;
-        }
-        requestAnimationFrame(update);
-      }
+      head.style.transform = `translate3d(0, ${(1 - lift) * 104}%, 0) rotate(${tilt}deg)`;
+      Object.entries(poseEls).forEach(([k, img]) => {
+        img.style.opacity = k === pose && lift > 0.02 ? 1 : 0;
+      });
 
-      window.addEventListener('message', function (event) {
-        if (event.origin === window.location.origin &&
-            event.source === window.parent &&
-            event.data &&
-            event.data.type === 'portfolio:ready') {
-          ready = true;
-        }
-      });
-      skip.addEventListener('click', finish);
-      window.addEventListener('keydown', function (event) {
-        if (event.key === 'Escape') finish();
-      });
-      requestAnimationFrame(update);
-    })();
-  </script>
-</body>
-</html>
+      pctEl.textContent = String(Math.round(p)).padStart(2, '0') + '%';
+      statusEl.textContent = p < 10 ? 'Loading studio' : p < 74 ? 'Bringing color in' : p < 96 ? 'Almost ready' : 'Welcome';
+    }
+
+    let rafId = null, done = false;
+    function finish() {
+      if (done) return;
+      done = true;
+      if (rafId) cancelAnimationFrame(rafId);
+      render(100);
+      if (ONLY_ONCE_PER_SESSION) sessionStorage.setItem('lwaza-intro-seen', '1');
+      loader.classList.add('is-exiting');
+      setTimeout(() => loader.remove(), 660);
+    }
+
+    skipBtn.addEventListener('click', finish);
+    window.addEventListener('keydown', e => { if (e.key === 'Escape') finish(); });
+
+    if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) {
+      render(100);
+      setTimeout(finish, 300);
+      return;
+    }
+
+    const startTime = performance.now();
+    function tick(now) {
+      const elapsed = now - startTime;
+      render(timeToProgress(elapsed, DURATION_MS));
+      if (elapsed >= DURATION_MS) {
+        setTimeout(finish, 220);
+        return;
+      }
+      rafId = requestAnimationFrame(tick);
+    }
+    rafId = requestAnimationFrame(tick);
+  })();
+</script>

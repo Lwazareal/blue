@@ -4,60 +4,61 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>LWAZA — Independent Design Studio</title>
-    <meta name="description" content="Independent design by Leroy Ibrahim. Brand identities, campaigns, and digital experiences made to move businesses forward.">
-    <meta name="author" content="Leroy Ibrahim">
+    <title>Portfolio</title>
+    <meta name="description" content="Professional Designer Portfolio">
+    <meta name="author" content="John Doe">
+    <link rel="icon" type="image/png" sizes="32x32" href="/favicon-32x32.png">
+    <link rel="icon" type="image/png" sizes="16x16" href="/favicon-16x16.png">
     <link rel="stylesheet" href="style.css">
-    <link rel="preconnect" href="https://fonts.googleapis.com">
-    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-    <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Playfair+Display:wght@500;600;700&display=swap" rel="stylesheet">
+    <style>
+      :root {
+        --color-background: #121212;
+        --color-surface: #1E1E1E;
+        --color-primary: #3B82F6;
+        --color-text: #FFFFFF;
+        --color-text-secondary: rgba(255, 255, 255, 0.7);
+      }
+    </style>
+
+
+    <link href="https://fonts.googleapis.com/css2?family=Roboto:wght@400;700&display=swap" rel="stylesheet">
 </head>
 
 <body>
-    <iframe class="page-loader" id="page-loader" src="loading.html" title="Loading LWAZA portfolio"></iframe>
+    <div class="page-loader" id="page-loader" role="status" aria-label="Loading portfolio">
+        <span class="loader-name">LWAZA</span>
+        <span class="loader-track" aria-hidden="true"><span></span></span>
+    </div>
     <div id="app">
-        <div class="site-header">
-            <a class="brand-mark" href="index.html" aria-label="LWAZA home">LWAZA<span>®</span></a>
-            <span class="header-note">Independent design studio</span>
-            <a class="header-contact" :href="'mailto:' + config.authorEmail">Let’s talk <span aria-hidden="true">↗</span></a>
-        </div>
         <header class="hero">
             <div class="hero-content">
                 <div class="hero-text">
-                    <p class="eyebrow"><span class="eyebrow-dot"></span> Independent designer & creative partner</p>
-                    <h1>Distinctive design for brands ready to be <em>remembered.</em></h1>
-                    <div class="dynamic-text">
+                    <h1>
+                        <span class="greeting">Hi, I'm</span>
+                        <span class="name" v-text="config.authorName"></span>
+                    </h1>
+                    <div class="dynamic-text">I'm a
                         <span class="changing-text" v-text="currentText"></span>
                     </div>
                     <p class="bio" v-text="config.heroBio"></p>
-                    <div class="hero-actions">
-                        <a class="cta-button" :href="config.ctaButton.link" v-text="config.ctaButton.text"></a>
-                        <a class="text-link" href="#selected-work">Explore selected work <span aria-hidden="true">↓</span></a>
-                    </div>
-                    <p class="hero-byline"><span v-text="config.authorName"></span><span class="byline-divider">/</span>Nairobi, Kenya</p>
+                    <a class="cta-button" :href="config.ctaButton.link" target="_blank" v-text="config.ctaButton.text"></a>
+                    <a class="cta-button" href="thumbnails.html" style="margin-left: 12px;" v-text="'Thumbnails'" ></a>
+
+
                 </div>
                 <div class="hero-image">
-                    <img :src="config.authorImage" :alt="config.authorName" width="600" height="800" loading="eager">
+                    <img :src="config.authorImage" :alt="config.authorName" width="400" height="400" loading="eager">
                 </div>
             </div>
         </header>
 
         <main>
-            <section id="selected-work" class="selected-work">
-                <div class="work-intro">
-                    <div>
-                        <p class="eyebrow">A considered selection</p>
-                        <h2>Selected work<span class="accent-mark">.</span></h2>
-                    </div>
-                    <a class="text-link" href="thumbnails.html">Explore thumbnails <span aria-hidden="true">↗</span></a>
-                </div>
-                <nav class="portfolio-nav" aria-label="Portfolio categories">
-                    <a href="#logos">Identity</a>
-                    <a href="#thumbnails">Thumbnails</a>
-                    <a href="#posters">Campaigns</a>
-                    <a href="motion-graphics.html">Motion <span aria-hidden="true">↗</span></a>
-                </nav>
-            </section>
+            <nav class="portfolio-nav" aria-label="Portfolio categories">
+                <a href="#logos">Logos</a>
+                <a href="#thumbnails">Thumbnails</a>
+                <a href="#posters">Posters</a>
+                <a href="motion-graphics.html">Motion Graphics</a>
+            </nav>
             <section class="portfolio-section" v-for="section in portfolioSections" :id="section.id"
                 :key="section.id">
                 <div class="section-heading">
@@ -71,12 +72,11 @@
         <footer>
             <div class="footer-content">
                 <div class="footer-section">
-                    <p class="eyebrow">Have something good in mind?</p>
-                    <h2>Let’s make it <em>matter.</em></h2>
+                    <h3>Get in Touch</h3>
                     <a :href="'mailto:' + config.authorEmail" v-text="config.authorEmail"></a>
                 </div>
                 <div class="footer-section">
-                    <p class="eyebrow">Find me elsewhere</p>
+                    <h3>Follow Me</h3>
                     <div class="social-links">
                         <a :href="config.socialLinks.instagram" class="social-link"
                             aria-label="Follow on Instagram">Instagram</a>
@@ -87,7 +87,7 @@
                     </div>
                 </div>
                 <div class="footer-section">
-                    <p class="copyright">© {{ currentYear }} {{ config.authorName }}<span>Made with intention in Nairobi.</span></p>
+                    <p class="copyright">© {{ currentYear }} {{ config.authorName }}. All rights reserved.</p>
                 </div>
             </div>
         </footer>
@@ -97,6 +97,14 @@
     <script src="public-images.js"></script>
     <script src="thumbnails.js"></script>
     <script src="public.js"></script>
-    <script src="loader.js"></script>
+    <script>
+        window.setTimeout(function () {
+            var loader = document.getElementById('page-loader');
+            if (loader) {
+                loader.classList.add('is-hidden');
+                loader.setAttribute('aria-hidden', 'true');
+            }
+        }, 1200);
+    </script>
 </body>
 </html>
